@@ -809,6 +809,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#c6-crispr-guide-capture-perturbation-analysis-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C6 CRISPR Guide Capture &amp; Perturbation Analysis (Optional)
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1823,6 +1834,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#c6-crispr-guide-capture-perturbation-analysis-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C6 CRISPR Guide Capture &amp; Perturbation Analysis (Optional)
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1900,7 +1922,7 @@
 <div class="c6-step-item">
 <h3 id="step-1-input-preparation-configuration">Step 1: Input Preparation &amp; Configuration <a id="step-1"></a><a class="headerlink" href="#step-1-input-preparation-configuration" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Sequencing Libraries</strong>: A shared pooled pair of cDNA and Oligo FASTQ libraries.</li>
+<li><strong>Sequencing Libraries</strong>: A shared pooled pair of cDNA and Oligo FASTQ libraries (default <code>read_order,R2R1</code>, where physical R2 carries barcode/UMI/probe and physical R1 carries cDNA). An optional pooled <code>crispr</code> library can also be included for perturbation screening.</li>
 <li><strong>Pipeline Configuration</strong>: A sectioned CSV file (e.g., <code>sample.config.csv</code>) declaring sample identifiers and their corresponding Sample Barcodes in the <code>[samples]</code> section.</li>
 <li><strong>Dark Reaction Auto-Detection</strong>: Version 3.2 automatically detects dark reaction cycles (Dark Cycles) in cDNA and Oligo reads without manual intervention.</li>
 </ul>
@@ -2159,6 +2181,15 @@ Analysis<span class="w"> </span>finished<span class="w"> </span>successfully!
 <blockquote>
 <p><strong>Detailed Output Guide</strong>: Please refer to <a href="../outs/c6.html">C6 Output Interpretation</a> for a comprehensive explanation of deliverables and metrics.</p>
 </blockquote>
+<hr />
+<h2 id="c6-crispr-guide-capture-perturbation-analysis-optional">C6 CRISPR Guide Capture &amp; Perturbation Analysis (Optional) <a id="c6-crispr"></a><a class="headerlink" href="#c6-crispr-guide-capture-perturbation-analysis-optional" title="Permanent link">&para;</a></h2>
+<p>When <code>crispr</code> is configured alongside C6 <code>[samples]</code> RNA with a <code>[crispr]</code> section, the pipeline automatically schedules CRISPR analysis after C6 RNA completes demultiplexing and cell calling:</p>
+<ol>
+<li><strong>Shared QC &amp; Barcode Correction</strong>: Reuses C6 cDNA read structure and automatic dark-reaction detection, then corrects segmented barcodes using CRISPR-specific frequencies.</li>
+<li><strong>Guide Matching &amp; UMI Deduplication</strong>: Captures guides against <code>pattern</code> (default <code>(BC)GTTTTAGAGCTAGAAATAGC</code>, supporting variable lengths and flanking anchors) with Hamming-1 posterior rescue, routes reads to the RNA cell axis, and deduplicates UMIs per cell and pool.</li>
+<li><strong>Protospacer Calling</strong>: Fits a shared-variance two-component Gaussian mixture model on <code>log10(1 + UMI)</code> per sample and guide, enforcing <code>min_crispr_umi</code> (default <code>3</code>).</li>
+<li><strong>Perturbation DE &amp; Reporting</strong>: Uses <code>Non-Targeting</code> controls with sSeq conditional negative-binomial exact tests and target-gene bootstrap resampling, delivering separate <code>outs/crispr/</code> matrices, perturbation tables, and <code>crispr_report.html</code> (linked into the Multi report).</li>
+</ol>
 
 
 

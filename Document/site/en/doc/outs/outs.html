@@ -1633,42 +1633,39 @@
 <p><strong>Output scope</strong>: Directory trees describe a typical completed run. Optional outputs depend on enabled modules and successful stages. Quality ranges below are interpretation guidance, not software pass/fail rules; use the configured thresholds and report status for this run.</p>
 </blockquote>
 <p>Find output directories, file fields, and web report metrics by module. Independent pipeline runs write to <code>&lt;outdir&gt;/&lt;name&gt;/outs/</code>; Multi-omics (Multi) and C6 multiplexed workflows organize results hierarchically by modality and sample.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Module</th>
-<th style="text-align: left;">Main Deliverables</th>
-<th style="text-align: left;">Documentation</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>scRNA</strong></td>
-<td style="text-align: left;">Gene expression matrices (MEX / H5 / H5AD), cell metadata table, clustering, and HTML QC report</td>
-<td style="text-align: left;"><a href="scRNA.html">scRNA Outputs Guide</a></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>scATAC</strong></td>
-<td style="text-align: left;">Chromatin accessibility peak matrices, Tabix-indexed fragments, cell QC, and HTML QC report</td>
-<td style="text-align: left;"><a href="scATAC.html">scATAC Outputs Guide</a></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>scVDJ</strong></td>
-<td style="text-align: left;">TCR / BCR contig sequences, full-length functional annotations, clonotypes, and HTML QC report</td>
-<td style="text-align: left;"><a href="scVDJ.html">scVDJ Outputs Guide</a></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Multi-omics (Multi)</strong></td>
-<td style="text-align: left;">Cross-modality combined QC report, modularized outputs for each modality (RNA / ATAC / VDJ)</td>
-<td style="text-align: left;"><a href="multi.html">Multi Outputs Guide</a></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>C6 Multiplexed</strong></td>
-<td style="text-align: left;">Root combined expression matrix, <code>singlecell.csv.gz</code>, per-sample dedicated matrices, BAMs (when <code>[rna] no_bam</code> is <code>false</code>), and reports</td>
-<td style="text-align: left;"><a href="c6.html">C6 Outputs Guide</a></td>
-</tr>
-</tbody>
-</table>
+<div class="qs-workflow-grid" markdown="0">
+<a class="qs-card mod-rna" href="scRNA.html">
+<span class="qs-card-top"><span class="doc-module-tag">scRNA</span><span class="qs-card-arrow">→</span></span>
+<span class="qs-card-title">scRNA Outputs Guide</span>
+<span class="qs-card-desc">Gene expression matrices (MEX / H5 / H5AD), cell metadata, clustering, and HTML report</span>
+<span class="qs-card-cmd">filtered_feature_bc_matrix.*</span>
+</a>
+<a class="qs-card mod-atac" href="scATAC.html">
+<span class="qs-card-top"><span class="doc-module-tag">scATAC</span><span class="qs-card-arrow">→</span></span>
+<span class="qs-card-title">scATAC Outputs Guide</span>
+<span class="qs-card-desc">Chromatin accessibility peak matrices, Tabix-indexed fragments, cell QC, and HTML report</span>
+<span class="qs-card-cmd">filtered_peak_bc_matrix.*</span>
+</a>
+<a class="qs-card mod-vdj" href="scVDJ.html">
+<span class="qs-card-top"><span class="doc-module-tag">scVDJ</span><span class="qs-card-arrow">→</span></span>
+<span class="qs-card-title">scVDJ Outputs Guide</span>
+<span class="qs-card-desc">TCR / BCR contig sequences, full-length annotations, clonotypes, and HTML report</span>
+<span class="qs-card-cmd">filtered_contig_annotations.csv</span>
+</a>
+<a class="qs-card mod-multi" href="multi.html">
+<span class="qs-card-top"><span class="doc-module-tag">Multi</span><span class="qs-card-arrow">→</span></span>
+<span class="qs-card-title">Multi Outputs Guide</span>
+<span class="qs-card-desc">Cross-modality combined QC report and modularized directories (RNA / ATAC / VDJ)</span>
+<span class="qs-card-cmd">&lt;name&gt;_multi_report.html</span>
+</a>
+<a class="qs-card mod-c6" href="c6.html">
+<span class="qs-card-top"><span class="doc-module-tag">C6</span><span class="qs-card-arrow">→</span></span>
+<span class="qs-card-title">C6 Outputs Guide</span>
+<span class="qs-card-desc">Pooled expression matrix, singlecell.csv.gz, per-sample outputs, and summary report</span>
+<span class="qs-card-cmd">per_sample_outs/&lt;sample&gt;/</span>
+</a>
+</div>
+
 <hr />
 <h2 id="universal-delivery-standards-architecture">Universal Delivery Standards &amp; Architecture<a class="headerlink" href="#universal-delivery-standards-architecture" title="Permanent link">&para;</a></h2>
 <p>dnbc4tools follows unified data delivery standards and directory organization across all omics workflows:</p>
@@ -1697,7 +1694,7 @@
 </ul>
 <h3 id="5-alignment-bam-adaptive-indexing-rules">5. Alignment BAM &amp; Adaptive Indexing Rules<a class="headerlink" href="#5-alignment-bam-adaptive-indexing-rules" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Delivery Flags</strong>: scRNA generates BAM by default (skip with <code>--no_bam</code>); scATAC skips BAM by default to save I/O and disk (enable with <code>--need_bam</code>).</li>
+<li><strong>Delivery Flags</strong>: scRNA, scATAC, and C6 CRISPR all generate BAM by default (skip RNA/ATAC with <code>--no_bam</code>, or set <code>no_bam,true</code> under <code>[crispr]</code> to skip CRISPR BAM).</li>
 <li><strong>BAM Indexes</strong>: The native writer selects CSI when the maximum reference length exceeds <code>2^29</code> bases (536,870,912); otherwise it selects BAI. Header-only zero-result RNA BAMs may lack an index. Oligo BAMs are not required to have a coordinate index.</li>
 <li><strong>C6 BAM Output</strong>: <code>[rna] no_bam</code> defaults to <code>false</code>. Set <code>no_bam,true</code> to skip per-sample, unassigned, and oligo BAM files and their indexes.</li>
 <li><strong>BAM Tags</strong>: RNA/C6 cDNA records may carry UMI tags such as <code>UB</code>; ATAC does not use RNA UMI tags. Use <code>CB</code> to select records with a merged-cell identifier; tags on unmatched, unmapped, or oligo records differ.</li>
@@ -1721,7 +1718,7 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong>scATAC</strong></td>
-<td style="text-align: left;">• <strong>Crucial</strong>: Peak matrices count 9-bp shifted <strong>cutsites</strong>, whereas cell QC metrics (FRIP/TSS) are based on <strong>unique fragments</strong>; never use matrix column sums as fragment sequencing depth.<br>• 3.2 <code>matrix.mtx.gz</code> uses single space delimiters.</td>
+<td style="text-align: left;">• <strong>Crucial</strong>: Peak matrices count 9-bp shifted <strong>cutsites</strong>, whereas cell QC metrics (FRIP/TSS) are based on <strong>unique fragments</strong>; never use matrix column sums as fragment sequencing depth.<br>• BAM is generated by default (skip with <code>--no_bam</code>); <code>singlecell.csv</code> includes <code>peak_region_cutsites</code>; 3.2 <code>matrix.mtx.gz</code> uses single space delimiters.</td>
 <td style="text-align: left;"><a href="scATAC.html#atac-fragment-and-peak-files">scATAC Fragments &amp; Peaks</a></td>
 </tr>
 <tr>
@@ -1731,7 +1728,7 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong>C6 Multiplexed</strong></td>
-<td style="text-align: left;">• The pooled matrix under <code>outs/rna/</code> retains raw counts and does not include joint clustering/UMAP.<br>• Demultiplexed outputs live in <code>outs/rna/per_sample_outs/&lt;sample&gt;/</code>.<br>• Preserve barcode suffixes to prevent cross-sample collisions.</td>
+<td style="text-align: left;">• The pooled matrix under <code>outs/rna/</code> retains raw counts and does not include joint clustering/UMAP.<br>• Demultiplexed outputs live in <code>outs/rna/per_sample_outs/&lt;sample&gt;/</code>; when <code>[crispr]</code> is enabled, separate guide matrices and perturbation DE outputs are written to <code>outs/crispr/</code>.<br>• Preserve barcode suffixes to prevent cross-sample collisions.</td>
 <td style="text-align: left;"><a href="c6.html#detailed-deliverables">C6 Deliverables Guide</a></td>
 </tr>
 <tr>

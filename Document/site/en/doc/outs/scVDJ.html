@@ -1837,15 +1837,15 @@
 <p><strong>Technical Note</strong>: The pipeline annotates full amino acid and nucleotide sequences for both FWR and CDR regions. Output annotations are exported in multiple standardized formats.</p>
 </blockquote>
 <h4 id="key-annotation-criteria">Key Annotation Criteria<a class="headerlink" href="#key-annotation-criteria" title="Permanent link">&para;</a></h4>
-<h5 id="full-length-contig-criteria">Full-Length Contig Criteria<a class="headerlink" href="#full-length-contig-criteria" title="Permanent link">&para;</a></h5>
+<p><strong>Full-Length Contig Criteria</strong></p>
 <p>A contig is declared <strong>Full Length</strong> when it meets both conditions:</p>
 <ul>
 <li>Fully spans the annotated 5' start of the V gene.</li>
 <li>Fully extends through the 3' end of the J gene.</li>
 </ul>
-<h5 id="productive-contig-criteria">Productive Contig Criteria<a class="headerlink" href="#productive-contig-criteria" title="Permanent link">&para;</a></h5>
+<p><strong>Productive Contig Criteria</strong></p>
 <p>Use the <code>productive</code> flag emitted by V(D)J annotation. It is distinct from <code>full_length</code> and is not recomputed from chain count or FASTA length when publishing outputs. Filtered contigs require <code>productive</code>, <code>is_cell</code>, and <code>high_confidence</code> to all be true.</p>
-<h5 id="high-confidence-receptor-configuration">High Confidence &amp; Receptor Configuration<a class="headerlink" href="#high-confidence-receptor-configuration" title="Permanent link">&para;</a></h5>
+<p><strong>High Confidence &amp; Receptor Configuration</strong></p>
 <p>The assembly and clonotype stages produce <code>high_confidence</code>. A fixed “one chain of each type” rule does not define this output flag. The filtered annotation writer applies <code>productive &amp;&amp; is_cell &amp;&amp; high_confidence</code>; a cell may still have multiple contig rows. Interpret chain pairing alongside the reported flags and clonotype assignments.</p>
 <h4 id="airr_annotationstsv">airr_annotations.tsv<a class="headerlink" href="#airr_annotationstsv" title="Permanent link">&para;</a></h4>
 <p>Rearrangement annotations formatted strictly according to the international AIRR Community standards.</p>

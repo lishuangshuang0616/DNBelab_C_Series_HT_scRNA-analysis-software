@@ -782,17 +782,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#full-command-line-help" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Full Command-Line Help
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#parameter-reference-tables" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -843,17 +832,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#full-command-line-help_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Full Command-Line Help
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#parameter-reference-tables_1" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -897,17 +875,6 @@
     <span class="md-ellipsis">
       
         Usage
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#full-command-line-help_2" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Full Command-Line Help
       
     </span>
   </a>
@@ -1652,17 +1619,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#full-command-line-help" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Full Command-Line Help
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#parameter-reference-tables" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1713,17 +1669,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#full-command-line-help_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Full Command-Line Help
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#parameter-reference-tables_1" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1767,17 +1712,6 @@
     <span class="md-ellipsis">
       
         Usage
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#full-command-line-help_2" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Full Command-Line Help
       
     </span>
   </a>
@@ -1843,7 +1777,8 @@
 <span class="w">  </span>--genomeDir<span class="w"> </span>/reference/atac<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--threads<span class="w"> </span><span class="m">20</span>
 </code></pre></div>
-<h3 id="full-command-line-help">Full Command-Line Help<a class="headerlink" href="#full-command-line-help" title="Permanent link">&para;</a></h3>
+<details>
+<summary>Show full CLI help (<code>dnbc4tools atac run --help</code>)</summary>
 <div class="highlight"><pre><span></span><code>$<span class="w"> </span>dnbc4tools<span class="w"> </span>atac<span class="w"> </span>run<span class="w"> </span>--help
 dnbc4tools<span class="w"> </span><span class="m">3</span>.2
 
@@ -1891,9 +1826,10 @@ Filtering<span class="w"> </span>Settings:
 <span class="w">  </span>input.
 
 Analysis<span class="w"> </span>Settings:
-<span class="w">  </span>--need_bam<span class="w">                 </span>Enable<span class="w"> </span>generation<span class="w"> </span>of<span class="w"> </span>BAM<span class="w"> </span>files<span class="w"> </span>containing<span class="w"> </span>aligned<span class="w"> </span>reads.
+<span class="w">  </span>--no_bam<span class="w">                   </span>Do<span class="w"> </span>not<span class="w"> </span>generate<span class="w"> </span>BAM<span class="w"> </span>files<span class="w"> </span>containing<span class="w"> </span>aligned<span class="w"> </span>reads.
 <span class="w">  </span>--sample_read_pairs<span class="w"> </span>&lt;INT&gt;<span class="w">  </span>Subsample<span class="w"> </span>the<span class="w"> </span>specified<span class="w"> </span>number<span class="w"> </span>of<span class="w"> </span><span class="nb">read</span><span class="w"> </span>pairs<span class="w"> </span>from<span class="w"> </span>input<span class="w"> </span>FASTQ<span class="w"> </span>file<span class="o">(</span>s<span class="o">)</span><span class="w"> </span><span class="o">(</span>e.g.,<span class="w"> </span><span class="sb">`</span><span class="m">1000000</span><span class="sb">`</span><span class="o">)</span>.
 </code></pre></div>
+</details>
 <h3 id="parameter-reference-tables">Parameter Reference Tables<a class="headerlink" href="#parameter-reference-tables" title="Permanent link">&para;</a></h3>
 <h4 id="required-basic-settings">Required &amp; Basic Settings<a class="headerlink" href="#required-basic-settings" title="Permanent link">&para;</a></h4>
 <table>
@@ -2049,10 +1985,10 @@ If different sequencing batches of the same library batch exhibit differing dark
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>--need_bam</code></td>
+<td style="text-align: left;"><code>--no_bam</code></td>
 <td style="text-align: left;">Flag</td>
 <td style="text-align: left;">Disabled</td>
-<td style="text-align: left;">Enables generation of aligned BAM files (increases runtime and disk usage by 30%–50%). Note: Due to slight discrepancies in how Chromap produces BED versus BAM outputs, enabling <code>--need_bam</code> may introduce minor differences in downstream analysis results</td>
+<td style="text-align: left;">Skips aligned BAM file generation to save runtime and disk space (BAM is generated by default). Note: Due to slight discrepancies in how Chromap produces BED versus SAM/BAM outputs, enabling <code>--no_bam</code> may introduce minor differences in downstream analysis results</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>--sample_read_pairs</code></td>
@@ -2086,7 +2022,7 @@ If different sequencing batches of the same library batch exhibit differing dark
 <li><strong><code>--jaccard_cutoff</code></strong>: Jaccard similarity cutoff measuring genomic accessibility overlap between beads. Defaults to <code>auto</code> (OTSU bimodal distribution estimation with a safety floor of 0.02 to prevent over-merging), or a float between 0–1. Beads with $\ge 500$ fragments that do not meet this cutoff are likewise preserved as singletons.</li>
 <li><strong><code>--forcecells</code></strong>: Forces retention of a specified number of authentic cells when automatic calling does not meet expectations. Cell calling evaluates the complete candidate pool (both merged multi-bead cells and all singleton beads), sorts candidates by unique fragments in descending order, and directly selects the top N cells.</li>
 <li><strong><code>--frags_cutoff</code> &amp; <code>--tss_cutoff</code></strong>: Downstream supplementary QC filters. Setting them to <code>0</code> leaves filtering to the cell calling algorithm. If damaged nuclei debris remains in the report, activate manual cutoffs (e.g., <code>--frags_cutoff 1000 --tss_cutoff 0.1</code>).</li>
-<li><strong><code>--need_bam</code> &amp; Alignment Differences Note</strong>: Chromap's direct BED export differs slightly from its SAM/BAM generation and subsequent fragment extraction pipeline in terms of fragment shifting (Tn5 shift) and deduplication boundaries. Consequently, enabling <code>--need_bam</code> may produce minor variations in downstream metrics (such as fragment counts and cell statistics), which is expected behavior.</li>
+<li><strong><code>--no_bam</code> &amp; Alignment Differences Note</strong>: By default, the pipeline generates SAM/BAM via Chromap and converts fragments; when <code>--no_bam</code> is enabled, Chromap exports BED fragments directly. The two paths differ slightly in fragment shifting (Tn5 shift) and deduplication boundaries, so toggling <code>--no_bam</code> may produce minor variations in downstream metrics, which is expected behavior.</li>
 </ul>
 <h4 id="3-dark-reaction-custom-read-structure">3. Dark Reaction &amp; Custom Read Structure <a id="darkreaction"></a><a class="headerlink" href="#3-dark-reaction-custom-read-structure" title="Permanent link">&para;</a></h4>
 <blockquote>
@@ -2112,7 +2048,8 @@ If different sequencing batches of the same library batch exhibit differing dark
 <span class="w">  </span>--fasta<span class="w"> </span>genome.fa<span class="w"> </span>--ingtf<span class="w"> </span>genes.gtf<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--species<span class="w"> </span>human<span class="w"> </span>--genomeDir<span class="w"> </span>/reference/atac
 </code></pre></div>
-<h3 id="full-command-line-help_1">Full Command-Line Help<a class="headerlink" href="#full-command-line-help_1" title="Permanent link">&para;</a></h3>
+<details>
+<summary>Show full CLI help (<code>dnbc4tools atac mkref --help</code>)</summary>
 <div class="highlight"><pre><span></span><code>$<span class="w"> </span>dnbc4tools<span class="w"> </span>atac<span class="w"> </span>mkref<span class="w"> </span>--help
 dnbc4tools<span class="w"> </span><span class="m">3</span>.2
 
@@ -2147,6 +2084,7 @@ Advanced<span class="w"> </span>Settings:
 <span class="w">  </span>--window<span class="w"> </span>&lt;INT&gt;<span class="w">       </span>Window<span class="w"> </span>size<span class="w"> </span><span class="k">for</span><span class="w"> </span>Chromap<span class="w"> </span>index<span class="w"> </span>generation<span class="w"> </span><span class="o">[</span>default:<span class="w"> </span>Chromap<span class="w"> </span>built-in<span class="o">]</span><span class="w"> </span><span class="o">(</span>e.g.,<span class="w"> </span><span class="sb">`</span><span class="m">10</span><span class="sb">`</span><span class="o">)</span>.
 <span class="w">  </span>--noindex<span class="w">            </span>Generate<span class="w"> </span>reference<span class="w"> </span>files<span class="w"> </span>without<span class="w"> </span>building<span class="w"> </span>the<span class="w"> </span>Chromap<span class="w"> </span>genome<span class="w"> </span>index.
 </code></pre></div>
+</details>
 <h3 id="parameter-reference-tables_1">Parameter Reference Tables<a class="headerlink" href="#parameter-reference-tables_1" title="Permanent link">&para;</a></h3>
 <h4 id="required-basic-settings_1">Required &amp; Basic Settings<a class="headerlink" href="#required-basic-settings_1" title="Permanent link">&para;</a></h4>
 <table>
@@ -2282,7 +2220,8 @@ Advanced<span class="w"> </span>Settings:
 <h3 id="usage_2">Usage<a class="headerlink" href="#usage_2" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>dnbc4tools<span class="w"> </span>atac<span class="w"> </span>multi<span class="w"> </span>--list<span class="w"> </span>samples.tsv<span class="w"> </span>--genomeDir<span class="w"> </span>/reference/atac<span class="w"> </span>--threads<span class="w"> </span><span class="m">20</span>
 </code></pre></div>
-<h3 id="full-command-line-help_2">Full Command-Line Help<a class="headerlink" href="#full-command-line-help_2" title="Permanent link">&para;</a></h3>
+<details>
+<summary>Show full CLI help (<code>dnbc4tools atac multi --help</code>)</summary>
 <div class="highlight"><pre><span></span><code>$<span class="w"> </span>dnbc4tools<span class="w"> </span>atac<span class="w"> </span>multi<span class="w"> </span>--help
 dnbc4tools<span class="w"> </span><span class="m">3</span>.2
 
@@ -2305,6 +2244,7 @@ Basic<span class="w"> </span>Settings:
 <span class="w">  </span>--threads<span class="w"> </span>&lt;INT&gt;<span class="w">    </span>Number<span class="w"> </span>of<span class="w"> </span>CPU<span class="w"> </span>threads<span class="w"> </span>written<span class="w"> </span>into<span class="w"> </span>each<span class="w"> </span>generated<span class="w"> </span>analysis<span class="w"> </span>script.<span class="w"> </span>If<span class="w"> </span>omitted,<span class="w"> </span>each<span class="w"> </span>analysis
 <span class="w">                     </span>detects<span class="w"> </span>available<span class="w"> </span>cores<span class="w"> </span>when<span class="w"> </span>it<span class="w"> </span>runs.
 </code></pre></div>
+</details>
 <h3 id="parameter-reference-tables_2">Parameter Reference Tables<a class="headerlink" href="#parameter-reference-tables_2" title="Permanent link">&para;</a></h3>
 <table>
 <thead>

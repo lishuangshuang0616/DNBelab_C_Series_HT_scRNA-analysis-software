@@ -6,20 +6,20 @@
 
 ## Development Version <a id="latest-release"></a>
 
-**dnbc4tools 3.2 — Development Documentation (unreleased)**, updated October 23, 2026.
+**dnbc4tools 3.2 — Development Documentation (unreleased)**, updated December 1, 2026.
 
 The formal release date, installation package and checksums await confirmation. The latest release documented before this update was 3.1 (May 15, 2026).
 
 ### 3.2 Key Updates <a id="32-source"></a>
 
-- **C6 Multiplexed scRNA Analysis**: Enables pooled sequencing within a single physical library with automatic Sample Barcode demultiplexing, delivering independent expression matrices (MEX / H5 / H5AD), aligned BAMs (when `[rna] no_bam` is `false`, the default), and interactive HTML reports for each sample.
+- **C6 Multiplexed scRNA & CRISPR Perturbation Analysis**: Enables pooled sequencing within a single physical library with automatic Sample Barcode demultiplexing (default `read_order,R2R1`), delivering independent expression matrices (MEX / H5 / H5AD), aligned BAMs (when `[rna] no_bam` is `false`, the default), and interactive HTML reports for each sample; adds optional C6 CRISPR guide capture workflow (GMM protospacer calling, sSeq perturbation DE, and standalone HTML report; `[crispr] no_bam` defaults to `false`, outputting `unassigned_alignments.bam` and per-sample `samples/<sample>/crispr.bam`, with RNA ANCHOR reuse for CRISPR reruns).
 - **Dual-Species Classification Upgrade**: Introduces bidirectional background prediction bands and two-stage robust Huber regression to replace rigid cutoffs, to assess cell species assignments.
 - **scRNA Algorithmic & Filtering Optimizations**: Updates Oligo Read 2 filtering rules; optimizes multi-gene duplicate UMI conflict resolution; adds bound safeguards for automatic cell calling.
-- **scATAC Core Upgrades**: Switches peak calling and matrix quantification to cutsite mode (9-bp offset adjusted Tn5 insertion sites); preserves fragment-based FRIP and TSS metrics.
+- **scATAC Core Upgrades**: Switches peak calling (migrated to MACS3 with optional `--peak_snr_filter`) and matrix quantification to cutsite mode (9-bp offset adjusted Tn5 insertion sites) while preserving fragment-based FRIP and TSS metrics; unifies BAM toggle to `--no_bam` (BAM enabled by default); adds Chromap confident mapping metrics and `peak_region_cutsites`.
 - **scVDJ Algorithmic Upgrades**: Updates chain pairing, full-length contig assembly, and deterministic handling of multi-threaded sampling.
-- **Standardized Outputs & Infrastructure**: Standardizes RNA/ATAC matrix directory structures with companion `.h5` files; decouples batch script generation to the working directory; adds startup preflight, process file locks, structured error tracking, and compressed diagnostic archives.
+- **Standardized Outputs, Companion Tools & Infrastructure**: Standardizes RNA/ATAC matrix directory structures with companion `.h5` files; decouples batch script generation to the working directory; adds startup preflight, reference integrity validation (`genome_sha256` / `gtf_sha256`), process file locks, detail error codes (`REF-001`–`SYS-001`), and compressed diagnostic archives; upgrades `bam2fastq` (now supports ATAC, CRISPR, and C6 RNA/oligo) and `fqsubC4` v2.0 (presets, paired-end, and `fqvalidator`), and introduces `library-pair-check` for C4 cDNA/oligo pairing verification.
 
-For detailed algorithmic rationale, parameter behavior, and migration guidelines, see the [Upgrade Guide](migration.md). Use the header menu to view the frozen 3.1 manual.
+For detailed algorithmic rationale, parameter behavior, and migration guidelines, see the [Upgrade Guide](migration.en.md). Use the header menu to view the frozen 3.1 manual.
 
 ## Previous Release History <a id="release-history"></a> <a id="legacy-version-notes"></a>
 

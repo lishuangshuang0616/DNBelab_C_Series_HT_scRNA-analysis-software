@@ -72,18 +72,18 @@ outs/
 
 #### Key Annotation Criteria
 
-##### Full-Length Contig Criteria
+**Full-Length Contig Criteria**
 
 A contig is declared **Full Length** when it meets both conditions:
 
 - Fully spans the annotated 5' start of the V gene.
 - Fully extends through the 3' end of the J gene.
 
-##### Productive Contig Criteria
+**Productive Contig Criteria**
 
 Use the `productive` flag emitted by V(D)J annotation. It is distinct from `full_length` and is not recomputed from chain count or FASTA length when publishing outputs. Filtered contigs require `productive`, `is_cell`, and `high_confidence` to all be true.
 
-##### High Confidence & Receptor Configuration
+**High Confidence & Receptor Configuration**
 
 The assembly and clonotype stages produce `high_confidence`. A fixed “one chain of each type” rule does not define this output flag. The filtered annotation writer applies `productive && is_cell && high_confidence`; a cell may still have multiple contig rows. Interpret chain pairing alongside the reported flags and clonotype assignments.
 

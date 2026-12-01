@@ -47,7 +47,7 @@ Two types of FASTQ files are required for the analysis:
 
 ### GTF File Preprocessing (Optional) <a id="gtf-file-processing-optional"></a>
 
-GTF files downloaded from sites like ENSEMBL and UCSC often contain many types of genes. Selecting specific gene types relevant to your research can reduce overlapping gene annotations and improve the uniqueness of alignments. For detailed parameter options, please refer to [Tools Parameters](../parameter/tools.md).
+GTF files downloaded from sites like ENSEMBL and UCSC often contain many types of genes. Selecting specific gene types relevant to your research can reduce overlapping gene annotations and improve the uniqueness of alignments. For detailed parameter options, please refer to [Tools Parameters](../parameter/tools.en.md).
 
 We provide three functions for GTF file processing:
 

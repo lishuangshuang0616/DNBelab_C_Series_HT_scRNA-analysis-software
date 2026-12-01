@@ -19,6 +19,7 @@ The table below summarizes the key deliverables of multi-omics analysis, file fo
 | **Chromatin Accessibility Outputs**<br>• `outs/atac/` | `Directory` | Complete scATAC output directory containing filtered and raw peak matrices (MEX / H5), high-confidence cell fragments (`filtered.fragments.tsv.gz` and Tabix index), TSS enrichment, and cell metadata. |
 | **TCR Immune Repertoire Outputs**<br>• `outs/vdj-t/` | `Directory` | Complete TCR repertoire outputs containing filtered contig annotations (`filtered_contig_annotations.csv`), FASTA sequences, clonotype statistics (`clonotypes.csv`), and international AIRR annotations (`airr_annotations.tsv`). |
 | **BCR Immune Repertoire Outputs**<br>• `outs/vdj-b/` | `Directory` | Complete BCR repertoire outputs containing paired heavy/light chain contig annotations, consensus sequences (`consensus.fasta`), clonotype frequencies, and AIRR standard files. |
+| **CRISPR Perturbation Outputs (Optional)**<br>• `outs/crispr/` | `Directory` | Generated when `[crispr]` is enabled with C6 `[samples]` RNA; includes global and per-sample guide matrices (MEX / H5), protospacer calling, sSeq perturbation DE, and `crispr_report.html`. |
 | **Pipeline Run Manifest**<br>• `logs/run_manifest.json` | `JSON` | Audit log recording execution time and status (`success`, `success_existing` cache hit, or `failed`) per modality, facilitating automated operations and provenance tracking. |
 
 ---

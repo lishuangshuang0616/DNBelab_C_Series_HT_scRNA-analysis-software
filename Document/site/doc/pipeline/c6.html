@@ -809,6 +809,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#c6-crispr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C6 CRISPR 扰动捕获与分析（可选）
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1823,6 +1834,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#c6-crispr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C6 CRISPR 扰动捕获与分析（可选）
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1900,7 +1922,7 @@
 <div class="c6-step-item">
 <h3 id="_3">第一步：数据准备与输入校验 <a id="step-1"></a><a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>测序文库</strong>：实验包含共享的一套 cDNA 文库与 Oligo 文库。</li>
+<li><strong>测序文库</strong>：实验包含共享的一套 cDNA 文库与 Oligo 文库（物理双端默认 <code>read_order,R2R1</code>，即物理 R2 含 Barcode/UMI/Probe，物理 R1 含 cDNA）。若联合开展扰动筛选，还可额外输入共享的 CRISPR 文库。</li>
 <li><strong>参数配置</strong>：使用分段式 CSV 文件（如 <code>sample.config.csv</code>），在 <code>[samples]</code> 区块中声明各个样本名称与 Sample Barcode 的分配映射关系。</li>
 <li><strong>暗反应自检</strong>：3.2 版本支持自动识别 cDNA 与 Oligo 的暗反应（Dark Cycles），无需人工干预。</li>
 </ul>
@@ -2159,6 +2181,15 @@ Analysis<span class="w"> </span>finished<span class="w"> </span>successfully!
 <blockquote>
 <p><strong>详细输出说明</strong>：请参阅 <a href="../outs/c6.html">C6 输出说明</a> 了解各项指标与交付文件的完整解读。</p>
 </blockquote>
+<hr />
+<h2 id="c6-crispr">C6 CRISPR 扰动捕获与分析（可选） <a id="c6-crispr"></a><a class="headerlink" href="#c6-crispr" title="Permanent link">&para;</a></h2>
+<p>当在 <code>[libraries]</code> 中同时配置 <code>rna</code> 与 <code>crispr</code> 并提供 <code>[crispr]</code> 分段时，流程会在 C6 RNA 完成样本拆分与细胞识别后自动调度 CRISPR 扰动分析：</p>
+<ol>
+<li><strong>共享 QC 与纠错</strong>：复用 C6 cDNA 读段结构与暗反应自动检测，并基于 CRISPR 自身条形码频数完成分段白名单纠错。</li>
+<li><strong>Guide 匹配与 UMI 去重</strong>：按参考表 <code>pattern</code>（默认 <code>(BC)GTTTTAGAGCTAGAAATAGC</code>，支持变长与前后侧翼锚点）捕获并执行 Hamming-1 先验纠错，随后映射到 RNA 细胞轴并按细胞/Pool 精确去重。</li>
+<li><strong>Protospacer Calling</strong>：逐样本、逐 guide 对 <code>log10(1 + UMI)</code> 分布拟合共享方差双高斯模型（GMM），并结合 <code>min_crispr_umi</code>（默认 <code>3</code>）判定阳性细胞。</li>
+<li><strong>扰动效应统计</strong>：以 <code>Non-Targeting</code> 为对照，采用 sSeq 条件负二项精确检验与靶基因 Bootstrap 重抽样评估敲低效应，交付独立 <code>outs/crispr/</code> 矩阵、扰动结果表及 <code>crispr_report.html</code>（并集成至 Multi 总报告）。</li>
+</ol>
 
 
 

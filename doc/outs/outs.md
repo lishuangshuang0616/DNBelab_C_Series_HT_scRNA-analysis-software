@@ -4,13 +4,38 @@
 
 按模块查找输出目录、文件字段与网页报告指标。独立流程的分析结果位于 `<outdir>/<name>/outs/`；多组学 (Multi) 与 C6 多样本流程在输出目录下按模态与样本分层归档。
 
-| 模块 | 主要交付内容 | 详细文档 |
-| :--- | :--- | :--- |
-| **scRNA** | 基因表达矩阵 (MEX / H5 / H5AD)、细胞表、聚类分析与 HTML 质控报告 | [scRNA 输出详解](scRNA.md) |
-| **scATAC** | 染色质开放 Peak 矩阵、Tabix 片段文件、细胞质控与 HTML 质控报告 | [scATAC 输出详解](scATAC.md) |
-| **scVDJ** | TCR / BCR 重叠群序列、全长功能注释、克隆型统计与 HTML 质控报告 | [scVDJ 输出详解](scVDJ.md) |
-| **多组学 (Multi)** | 跨组学联合汇总报告、解耦归档各模态结果目录（RNA / ATAC / VDJ） | [多组学输出详解](multi.md) |
-| **C6 多样本** | 全局合并表达矩阵、`singlecell.csv.gz`、各样本矩阵、BAM（`[rna] no_bam` 为 `false` 时生成）与独立报告 | [C6 多样本输出详解](c6.md) |
+<div class="qs-workflow-grid" markdown="0">
+<a class="qs-card mod-rna" href="scRNA.md">
+<span class="qs-card-top"><span class="doc-module-tag">scRNA</span><span class="qs-card-arrow">→</span></span>
+<span class="qs-card-title">scRNA 输出详解</span>
+<span class="qs-card-desc">基因表达矩阵 (MEX / H5 / H5AD)、细胞表、聚类分析与 HTML 报告</span>
+<span class="qs-card-cmd">filtered_feature_bc_matrix.*</span>
+</a>
+<a class="qs-card mod-atac" href="scATAC.md">
+<span class="qs-card-top"><span class="doc-module-tag">scATAC</span><span class="qs-card-arrow">→</span></span>
+<span class="qs-card-title">scATAC 输出详解</span>
+<span class="qs-card-desc">染色质开放 Peak 矩阵、Tabix 片段文件、细胞质控与 HTML 报告</span>
+<span class="qs-card-cmd">filtered_peak_bc_matrix.*</span>
+</a>
+<a class="qs-card mod-vdj" href="scVDJ.md">
+<span class="qs-card-top"><span class="doc-module-tag">scVDJ</span><span class="qs-card-arrow">→</span></span>
+<span class="qs-card-title">scVDJ 输出详解</span>
+<span class="qs-card-desc">TCR / BCR 重叠群序列、全长功能注释、克隆型统计与 HTML 报告</span>
+<span class="qs-card-cmd">filtered_contig_annotations.csv</span>
+</a>
+<a class="qs-card mod-multi" href="multi.md">
+<span class="qs-card-top"><span class="doc-module-tag">Multi</span><span class="qs-card-arrow">→</span></span>
+<span class="qs-card-title">多组学输出详解</span>
+<span class="qs-card-desc">跨组学联合汇总报告、解耦归档各模态结果目录（RNA / ATAC / VDJ）</span>
+<span class="qs-card-cmd">&lt;name&gt;_multi_report.html</span>
+</a>
+<a class="qs-card mod-c6" href="c6.md">
+<span class="qs-card-top"><span class="doc-module-tag">C6</span><span class="qs-card-arrow">→</span></span>
+<span class="qs-card-title">C6 多样本输出详解</span>
+<span class="qs-card-desc">全局合并表达矩阵、singlecell.csv.gz、各样本独立目录与汇总报告</span>
+<span class="qs-card-cmd">per_sample_outs/&lt;sample&gt;/</span>
+</a>
+</div>
 
 ---
 
@@ -40,7 +65,7 @@ dnbc4tools 在所有组学流程中遵循统一的数据交付规范与目录组
 - **代码加载规范**：在 R 中请使用 `read.delim("metrics_summary.xls", check.names = FALSE)`（切勿使用 `readxl::read_excel`）；在 Python 中请使用 `pd.read_csv("metrics_summary.xls", sep="\t")`。
 
 ### 5. 比对 BAM 与索引自适应规则
-- **交付开关**：scRNA 默认输出比对 BAM（支持 `--no_bam` 跳过）；scATAC 默认不输出 BAM 以节约 I/O 与存储（支持 `--need_bam` 显式开启）。
+- **交付开关**：scRNA、scATAC 与 C6 CRISPR 默认均输出比对 BAM（RNA/ATAC 可使用 `--no_bam` 跳过；CRISPR 可在 `[crispr]` 中设置 `no_bam,true` 跳过）。
 - **BAM 索引**：原生写出工具在参考序列最大长度超过 `2^29`（536,870,912）bp 时选择 CSI，否则选择 BAI。仅含表头的零结果 RNA BAM 可不带索引；Oligo BAM 不要求有坐标索引。
 - **C6 BAM 输出**：`[rna] no_bam` 默认为 `false`；设置 `no_bam,true` 会跳过逐样本、未分配和 Oligo BAM 及其索引。
 - **BAM 标签**：RNA/C6 的 cDNA 记录可包含 `UB` 等 UMI 标签，ATAC 不使用 RNA UMI 标签。可用 `CB` 筛选带合并细胞标识的记录；未匹配、未比对和 Oligo 记录的标签集合不同。
@@ -54,9 +79,9 @@ dnbc4tools 在所有组学流程中遵循统一的数据交付规范与目录组
 | 模态 / 流程 | 核心注意事项与避坑要点 | 详见章节 |
 | :--- | :--- | :--- |
 | **scRNA** | • 表达矩阵采用 UMI 去重与跨基因同 UMI 冲突裁决，交付纯净表达谱。<br>• 多微珠共包裹液滴自动合并，细胞 ID 格式为 `CELL<ID>_N<count>`。 | [scRNA 特征矩阵与比对文件](scRNA.md#特征矩阵文件) |
-| **scATAC** | • **重点**：Peak 矩阵统计经 9-bp 偏移修正的 **cutsite 计数**，质控指标（FRIP/TSS）基于 **unique fragment**，严禁将矩阵列和当做 fragment 测序深度。<br>• 3.2 矩阵 `matrix.mtx.gz` 采用单空格分隔。 | [scATAC 片段与峰文件](scATAC.md#atac片段和峰文件) |
+| **scATAC** | • **重点**：Peak 矩阵统计经 9-bp 偏移修正的 **cutsite 计数**，质控指标（FRIP/TSS）基于 **unique fragment**，严禁将矩阵列和当做 fragment 测序深度。<br>• 默认生成 BAM（可通过 `--no_bam` 跳过）；`singlecell.csv` 附带 `peak_region_cutsites` 列；3.2 矩阵 `matrix.mtx.gz` 采用单空格分隔。 | [scATAC 片段与峰文件](scATAC.md#atac片段和峰文件) |
 | **scVDJ** | • 下游分析核心入口为 `filtered_contig_annotations.csv`（过滤非生产性与背景噪音）。<br>• AIRR 标准文件（`airr_annotations.tsv`）直通 `scRepertoire`/`immunarch`。<br>• `--beadstrans` 用于关联 RNA 细胞标识；Contig 表仍可一细胞多行。 | [scVDJ 组装与注释文件](scVDJ.md#vdj组装和注释文件) |
-| **C6 多样本** | • 根目录合并矩阵仅保留原始计数，**不提供跨样本联合降维和聚类**，需在下游按需进行去批次校正。<br>• 各样本结果位于 `per_sample_outs/<sample>/`。<br>• 跨样本分析保留完整 Barcode 后缀防止命名碰撞。 | [C6 核心交付文件详解](c6.md#核心交付文件详解) |
+| **C6 多样本** | • 根目录合并矩阵仅保留原始计数，**不提供跨样本联合降维和聚类**，需在下游按需进行去批次校正。<br>• 各样本结果位于 `per_sample_outs/<sample>/`；启用 `[crispr]` 时在 `outs/crispr/` 交付独立 guide 矩阵与扰动分析。<br>• 跨样本分析保留完整 Barcode 后缀防止命名碰撞。 | [C6 核心交付文件详解](c6.md#核心交付文件详解) |
 | **多组学 (Multi)** | • 各组学目录独立解耦（`rna/`、`atac/`、`vdj-t/`、`vdj-b/`），支持单组学独立复用与跨模态分析。<br>• `logs/run_manifest.json` 记录各模态运行与断点复用状态。 | [多组学详细文件说明](multi.md#详细文件说明) |
 
 ---

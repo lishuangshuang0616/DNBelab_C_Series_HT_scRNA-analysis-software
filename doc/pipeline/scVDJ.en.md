@@ -70,7 +70,7 @@ CELL726_N4,585934,4617,22660,1,ACCTACGGCGTTACTATGTG;CGACGCTCTCGACAGTTAGG;CGGCAGA
 CELL4010_N1,555308,4268,22554,1,AGAGAGTCGCAGCAAGCGAC
 ```
 
-For a command without an RNA table, see the [standalone VDJ example](../quickstart.md#vdj-without-rna). The workflow image and RNA commands above illustrate the RNA-associated mode.
+For a command without an RNA table, see the [standalone VDJ example](../quickstart.en.md#vdj-without-rna). The workflow image and RNA commands above illustrate the RNA-associated mode.
 
 ## Main Pipeline <a id="main-pipeline"></a>
 

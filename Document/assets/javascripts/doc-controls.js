@@ -32,6 +32,19 @@
     if (match) url.hash = fragments.aliases[match] || match;
     return url;
   };
+  if (config.current === '3.2' && window.location.protocol === 'file:') {
+    // Material writes browser history before switching a tab. Local files
+    // can reject that write, so activate the associated radio directly.
+    document.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const label = event.target.closest('.tabbed-set > .tabbed-labels > label');
+      if (!label?.control?.matches('input[type="radio"]')) return;
+      event.preventDefault();
+      event.stopPropagation();
+      label.control.focus({preventScroll: true});
+      label.control.click();
+    }, {capture: true});
+  }
   const ready = () => {
     const header = document.querySelector('.md-header__inner');
     if (!header || header.querySelector('.doc-version')) return;

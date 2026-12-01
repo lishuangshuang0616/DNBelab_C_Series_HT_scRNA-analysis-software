@@ -2,14 +2,44 @@
 
 Find commands, configuration specifications, and default parameter settings by module. Each module documentation page provides complete parameter quick references, detailed options, and full CLI help.
 
-| Module | Primary Commands | Use Case | Parameter Reference |
-| :--- | :--- | :--- | :--- |
-| **scRNA** | `rna run`, `rna mkref`, `rna multi` | Single-cell RNA (3' / 5') profiling, reference building, and batch script generation | [RNA Parameters](scRNA.md) |
-| **scATAC** | `atac run`, `atac mkref`, `atac multi` | Chromatin accessibility analysis, Chromap index & reference building, batch processing | [ATAC Parameters](scATAC.md) |
-| **scVDJ** | `vdj run` | Full-length TCR/BCR immune repertoire assembly and clonotype profiling | [VDJ Parameters](scVDJ.md) |
-| **Multi-omics** | `multi run` (with sectioned CSV) | Simultaneous multi-modal analysis (RNA + ATAC + VDJ) with unified orchestration and combined reporting | [Multi Parameters](multi.md) |
-| **C6 Multiplexed** | `multi run` (with `[samples]`) | Sample Barcode demultiplexing, per-sample cell calling, and independent matrix generation | [C6 Parameters](c6.md) |
-| **GTF Tools** | `tools mkgtf` | GTF annotation filtering, gene type filtering, and format validation | [Tools](tools.md) |
+<div class="qs-workflow-grid" markdown="0">
+<a class="qs-card mod-rna" href="scRNA.en.md">
+<span class="qs-card-top"><span class="doc-module-tag">scRNA</span><span class="qs-card-arrow">→</span></span>
+<span class="qs-card-title">RNA Parameters</span>
+<span class="qs-card-desc">Single-cell RNA (3' / 5') profiling, reference building, and batch scripts</span>
+<span class="qs-card-cmd">rna run / mkref / multi</span>
+</a>
+<a class="qs-card mod-atac" href="scATAC.en.md">
+<span class="qs-card-top"><span class="doc-module-tag">scATAC</span><span class="qs-card-arrow">→</span></span>
+<span class="qs-card-title">ATAC Parameters</span>
+<span class="qs-card-desc">Chromatin accessibility analysis, Chromap index building, and batch scripts</span>
+<span class="qs-card-cmd">atac run / mkref / multi</span>
+</a>
+<a class="qs-card mod-vdj" href="scVDJ.en.md">
+<span class="qs-card-top"><span class="doc-module-tag">scVDJ</span><span class="qs-card-arrow">→</span></span>
+<span class="qs-card-title">VDJ Parameters</span>
+<span class="qs-card-desc">Full-length TCR/BCR immune repertoire assembly and clonotype profiling</span>
+<span class="qs-card-cmd">vdj run</span>
+</a>
+<a class="qs-card mod-multi" href="multi.en.md">
+<span class="qs-card-top"><span class="doc-module-tag">Multi</span><span class="qs-card-arrow">→</span></span>
+<span class="qs-card-title">Multi Parameters</span>
+<span class="qs-card-desc">Simultaneous multi-modal analysis (RNA + ATAC + VDJ) and combined report</span>
+<span class="qs-card-cmd">multi run (sectioned CSV)</span>
+</a>
+<a class="qs-card mod-c6" href="c6.en.md">
+<span class="qs-card-top"><span class="doc-module-tag">C6</span><span class="qs-card-arrow">→</span></span>
+<span class="qs-card-title">C6 Parameters</span>
+<span class="qs-card-desc">Sample Barcode demultiplexing, per-sample calling, and optional [crispr]</span>
+<span class="qs-card-cmd">multi run ([samples])</span>
+</a>
+<a class="qs-card mod-tools" href="tools.en.md">
+<span class="qs-card-top"><span class="doc-module-tag">Tools</span><span class="qs-card-arrow">→</span></span>
+<span class="qs-card-title">Tools</span>
+<span class="qs-card-desc">GTF processing, BAM-to-FASTQ, chromosome splitting, FASTQ slicing, and pairing check</span>
+<span class="qs-card-cmd">mkgtf / bam2fastq / fqsubC4</span>
+</a>
+</div>
 
 ## Entry Point Recommendations
 

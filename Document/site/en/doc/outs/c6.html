@@ -1875,9 +1875,26 @@
 │               ├── filter_QCplot.png         # Post-filtering single-cell QC violin plot
 │               ├── cluster_annotation.png    # Cell type annotation scatter plot (when reference configured)
 │               └── cell_classification.csv   # Species classification &amp; multiplet calls (mixed-species only)
+│   └── crispr/                               # [Optional] C6 CRISPR guide capture outputs (when [crispr] enabled)
+│       ├── crispr_report.html                # Standalone interactive CRISPR HTML report
+│       ├── metrics_summary.csv               # Global CRISPR metrics summary
+│       ├── feature_reference.csv             # Resolved guide and target gene reference
+│       ├── raw_feature_bc_matrix/            # Global raw guide matrix (MEX &amp; .h5)
+│       ├── filtered_feature_bc_matrix/       # Global filtered guide matrix (MEX &amp; .h5)
+│       ├── unassigned_alignments.bam         # Unassigned/failed/QC-skipped CRISPR BAM (default; skipped if [crispr] no_bam=true)
+│       └── samples/&lt;sample&gt;/                 # Per-sample CRISPR matrices, calling, BAM &amp; perturbation
+│           ├── crispr.bam                    # Per-sample CRISPR BAM (default; skipped if [crispr] no_bam=true)
+│           ├── raw_feature_bc_matrix/        # Per-sample raw guide matrix (MEX &amp; .h5)
+│           ├── filtered_feature_bc_matrix/   # Per-sample filtered guide matrix (MEX &amp; .h5, RNA cell axis)
+│           ├── molecule_support.tsv.gz       # Molecule read support details
+│           ├── crispr_analysis/              # protospacer_calls_per_cell.csv, guide_calls.csv, etc.
+│           └── perturbation_analysis/        # Perturbation DE (transcriptome_analysis.csv.gz) &amp; efficiencies
 └── logs/
     └── run_manifest.json                      # Pipeline step status and runtime audit manifest
 </code></pre></div>
+<blockquote>
+<p><strong>Note</strong>: When CRISPR is enabled, RNA and CRISPR matrices are delivered separately; each sample's <code>filtered_feature_bc_matrix</code> aligns strictly to that sample's filtered RNA cell barcode axis, retaining zero-count columns for cells without detected guides. When adding or rerunning <code>[crispr]</code> on an existing C6 RNA output directory, the pipeline can reconstruct the handoff from the retained local RNA ANCHOR mapping without rerunning RNA stages.</p>
+</blockquote>
 <hr />
 <h2 id="detailed-files">Detailed File Description <a id="detailed-deliverables"></a><a id="detailed-file-description"></a><a class="headerlink" href="#detailed-files" title="Permanent link">&para;</a></h2>
 <h3 id="summary-report">1. Multi-Sample Summary Report <a id="1-multi-sample-summary-report-outsname_multi_reporthtml"></a><a class="headerlink" href="#summary-report" title="Permanent link">&para;</a></h3>

@@ -6,7 +6,7 @@ Single-Cell RNA Sequencing Output File Guide
 
 ## Overview <a id="overview"></a>
 
-After the single-cell RNA analysis is complete, a standardized file and subdirectory structure is generated in the specified output directory for gene expression profiling, clustering, and cell type identification. Matrix and annotation files can be imported into tools such as Scanpy and Seurat using the appropriate format readers. See [Downstream Analysis](../io.md) for loading examples.
+After the single-cell RNA analysis is complete, a standardized file and subdirectory structure is generated in the specified output directory for gene expression profiling, clustering, and cell type identification. Matrix and annotation files can be imported into tools such as Scanpy and Seurat using the appropriate format readers. See [Downstream Analysis](../io.en.md) for loading examples.
 
 ### Core Deliverables At-a-Glance
 
@@ -54,7 +54,7 @@ outs/
 <a id="v32-outputs"></a>
 
 !!! note "Version Delivery Notes"
-    `filtered_feature_bc_matrix.h5ad` contains filtered count data. BAM indexes automatically generate as BAI or CSI based on chromosome lengths. Passing `--no_bam` skips both cDNA and oligo BAM generation to save ~70% disk space. For Sample Barcode multiplexed C6 outputs, see [C6 Outputs](c6.md).
+    `filtered_feature_bc_matrix.h5ad` contains filtered count data. BAM indexes automatically generate as BAI or CSI based on chromosome lengths. Passing `--no_bam` skips both cDNA and oligo BAM generation to save ~70% disk space. For Sample Barcode multiplexed C6 outputs, see [C6 Outputs](c6.en.md).
 
 ---
 

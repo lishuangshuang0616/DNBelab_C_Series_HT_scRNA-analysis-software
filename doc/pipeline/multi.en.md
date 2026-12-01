@@ -32,12 +32,13 @@ The Multi-omics workflow unifies orchestration and generates combined reports; A
 | Section | Purpose | Key Parameters |
 | :--- | :--- | :--- |
 | `[rna]` | RNA analysis module configuration | `genomeDir`, `expectcells`, `no_bam`... |
-| `[atac]` | ATAC analysis module configuration | `genomeDir`, `frags_cutoff`, `need_bam`... |
+| `[atac]` | ATAC analysis module configuration | `genomeDir`, `frags_cutoff`, `no_bam`, `peak_signal`... |
 | `[vdj-t]` | T-cell VDJ analysis configuration | `ref`, `beadstrans`... |
 | `[vdj-b]` | B-cell VDJ analysis configuration | `ref`, `beadstrans`... |
+| `[crispr]` | C6 CRISPR guide capture configuration (requires C6 `[samples]` RNA) | `ref`, `min_crispr_umi`, `no_bam`... |
 | `[libraries]` | Input data mapping (required) | `fastqs`, `feature_types` |
 
-> **Detailed Configuration**: Please refer to the [Multi Parameter Documentation](../parameter/multi.md) for complete CSV configuration specifications and parameter mappings.
+> **Detailed Configuration**: Please refer to the [Multi Parameter Documentation](../parameter/multi.en.md) for complete CSV configuration specifications and parameter mappings.
 
 > **`[libraries]` Input Directory Guidelines**:
 >
@@ -400,7 +401,7 @@ Analysis finished successfully!
 
 > **Note: C6 Multiplexed RNA Pipeline**
 >
-> The C6 multiplexed single-cell RNA analysis pipeline has been moved to its own dedicated chapter. Please refer to the [C6 Pipeline Guide](c6.md).
+> The C6 multiplexed single-cell RNA analysis pipeline has been moved to its own dedicated chapter. Please refer to the [C6 Pipeline Guide](c6.en.md).
 
 ## Results <a id="results"></a>
 
@@ -435,4 +436,4 @@ After completion, results are organized under `<outdir>/<name>/`:
 | `outs/vdj-t/` / `outs/vdj-b/` | VDJ module standard outputs (clonotypes, annotations, module report, etc.) |
 | `logs/run_manifest.json` | Module runtime status summary including return codes, runtime, and reuse status |
 
-> **Detailed Output Description**: Please refer to the [Multi Output Documentation](../outs/multi.md) for detailed interpretation of the combined report.
+> **Detailed Output Description**: Please refer to the [Multi Output Documentation](../outs/multi.en.md) for detailed interpretation of the combined report.

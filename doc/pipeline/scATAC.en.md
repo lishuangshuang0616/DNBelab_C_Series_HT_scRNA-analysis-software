@@ -46,7 +46,7 @@ The analysis requires FASTQ files:
 
 ### GTF File Processing (Optional)
 
-For details on GTF file filtering, please [refer to the scRNA analysis pipeline](scRNA.md#gtf-file-processing-optional).
+For details on GTF file filtering, please [refer to the scRNA analysis pipeline](scRNA.en.md#gtf-file-processing-optional).
 
 ### Reference Database Construction
 

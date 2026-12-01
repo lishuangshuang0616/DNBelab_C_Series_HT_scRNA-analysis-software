@@ -1806,6 +1806,11 @@
 <td style="text-align: left;">Complete BCR repertoire outputs containing paired heavy/light chain contig annotations, consensus sequences (<code>consensus.fasta</code>), clonotype frequencies, and AIRR standard files.</td>
 </tr>
 <tr>
+<td style="text-align: left;"><strong>CRISPR Perturbation Outputs (Optional)</strong><br>• <code>outs/crispr/</code></td>
+<td style="text-align: left;"><code>Directory</code></td>
+<td style="text-align: left;">Generated when <code>[crispr]</code> is enabled with C6 <code>[samples]</code> RNA; includes global and per-sample guide matrices (MEX / H5), protospacer calling, sSeq perturbation DE, and <code>crispr_report.html</code>.</td>
+</tr>
+<tr>
 <td style="text-align: left;"><strong>Pipeline Run Manifest</strong><br>• <code>logs/run_manifest.json</code></td>
 <td style="text-align: left;"><code>JSON</code></td>
 <td style="text-align: left;">Audit log recording execution time and status (<code>success</code>, <code>success_existing</code> cache hit, or <code>failed</code>) per modality, facilitating automated operations and provenance tracking.</td>

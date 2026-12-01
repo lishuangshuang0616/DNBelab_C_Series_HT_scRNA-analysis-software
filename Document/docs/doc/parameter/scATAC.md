@@ -20,7 +20,8 @@ dnbc4tools atac run \
   --threads 20
 ```
 
-### 完整命令行帮助
+<details markdown="block">
+<summary>展开查看完整命令行帮助（<code>dnbc4tools atac run --help</code>）</summary>
 
 ```shell
 $ dnbc4tools atac run --help
@@ -70,9 +71,11 @@ Filtering Settings:
   input.
 
 Analysis Settings:
-  --need_bam                 Enable generation of BAM files containing aligned reads.
+  --no_bam                   Do not generate BAM files containing aligned reads.
   --sample_read_pairs <INT>  Subsample the specified number of read pairs from input FASTQ file(s) (e.g., `1000000`).
 ```
+
+</details>
 
 ### 参数速查表
 
@@ -120,7 +123,7 @@ Analysis Settings:
 
 | 参数 | 类型 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- |
-| `--need_bam` | 标志开关 | 关闭 | 启用比对 BAM 文件的生成（耗时和磁盘空间预计增加 30%–50%）。注意：由于 Chromap 软件直接生成 BED 与通过 BAM 提取 fragment 时底层存在微小差异，启用 `--need_bam` 会导致最终分析结果存在微小差异 |
+| `--no_bam` | 标志开关 | 关闭 | 跳过比对 BAM 文件生成以节约运行时间与磁盘空间（默认生成 BAM）。注意：由于 Chromap 直接生成 BED 与通过 SAM/BAM 转换 fragment 时底层存在细微差异，启用 `--no_bam` 可能导致最终分析结果存在微小浮动 |
 | `--sample_read_pairs` | 整数 | 无 | 从 FASTQ 中抽取的读段对数量（用于快速降采样测试） |
 
 ---
@@ -154,7 +157,7 @@ fastq_directory/
 - **`--jaccard_cutoff`**：两个微珠在基因组开放位点的重叠相似度阈值。默认 `auto` 即可通过 OTSU 算法自动拟合双峰分布找到截断点；若自动计算得到的阈值低于 0.02，系统将按照 0.02 进行下限截断过滤以防止过度合并；亦可手动指定 0–1 的浮点数值。大于等于 500 片段的微珠若 Jaccard 未达阈值，同样作为单微珠完整保留。
 - **`--forcecells`**：当自动识别算法未能达到预期时，可传入整数强制保留指定数量的细胞。此时细胞识别（Cell Calling）将面向全量候选细胞池（包含合并后的多微珠细胞与全量单微珠细胞），按照每个候选细胞的唯一片段数（Unique Fragments）从大到小降序排列，直接截取前 N 个细胞输出。
 - **`--frags_cutoff` 与 `--tss_cutoff`**：属于下游的附加质控过滤器。默认设为 `0` 关闭，代表仅依赖算法识别；若报告中发现低质量核碎屑残留，可手动开启（如 `--frags_cutoff 1000 --tss_cutoff 0.1`）。
-- **`--need_bam` 与比对差异说明**：Chromap 直接写出 BED 片段与生成 SAM/BAM 并由辅助模块转换 fragments 时，底层的片段移位（Tn5 shift）与重复序列过滤判定存在细微差异。因此开启 `--need_bam` 后下游分析指标（如特定片段统计与细胞结果）可能出现微小浮动，属软件正常行为。
+- **`--no_bam` 与比对差异说明**：默认路径通过 Chromap 生成 SAM/BAM 并转换 fragments；启用 `--no_bam` 时则由 Chromap 直接写出 BED 片段。两种路径在片段移位（Tn5 shift）与重复序列过滤判定上存在细微差异，因此切换 `--no_bam` 后下游指标（如特定片段统计与细胞结果）可能出现微小浮动，属正常行为。
 
 #### 3. 暗反应配置与文库自定义 <a id="darkreaction"></a>
 
@@ -186,7 +189,8 @@ dnbc4tools atac mkref \
   --species human --genomeDir /reference/atac
 ```
 
-### 完整命令行帮助
+<details markdown="block">
+<summary>展开查看完整命令行帮助（<code>dnbc4tools atac mkref --help</code>）</summary>
 
 ```shell
 $ dnbc4tools atac mkref --help
@@ -223,6 +227,8 @@ Advanced Settings:
   --window <INT>       Window size for Chromap index generation [default: Chromap built-in] (e.g., `10`).
   --noindex            Generate reference files without building the Chromap genome index.
 ```
+
+</details>
 
 ### 参数速查表
 
@@ -307,7 +313,8 @@ genomeDir/
 dnbc4tools atac multi --list samples.tsv --genomeDir /reference/atac --threads 20
 ```
 
-### 完整命令行帮助
+<details markdown="block">
+<summary>展开查看完整命令行帮助（<code>dnbc4tools atac multi --help</code>）</summary>
 
 ```shell
 $ dnbc4tools atac multi --help
@@ -332,6 +339,8 @@ Basic Settings:
   --threads <INT>    Number of CPU threads written into each generated analysis script. If omitted, each analysis
                      detects available cores when it runs.
 ```
+
+</details>
 
 ### 参数速查表
 

@@ -21,7 +21,8 @@ dnbc4tools rna run \
   --threads 20
 ```
 
-### Full Command-Line Help
+<details markdown="block">
+<summary>Show full CLI help (<code>dnbc4tools rna run --help</code>)</summary>
 
 ```shell
 $ dnbc4tools rna run --help
@@ -88,6 +89,8 @@ Analysis Settings:
                              `"--outFilterMismatchNmax 10 --outFilterMultimapNmax 1"`). Unknown or ineffective options
                              are rejected.
 ```
+
+</details>
 
 ### Parameter Reference Tables
 
@@ -211,7 +214,7 @@ For non-standard, modified, or third-party library protocols, use `--customize` 
 
 > **Library Structure Reference**: For complete library linker sequences, physical segment coordinates, and dark reaction schematics, see [Library Structure](../library_structure.md).
 
-##### Syntax Rules & Requirements
+**Syntax Rules & Requirements**
 
 - **Syntax**: `"<type>,<read>:<start>-<end>"`, delimited by semicolons `;`.
   - `cb`: Cell Barcode (composed of 2 or 3 segments);
@@ -219,7 +222,7 @@ For non-standard, modified, or third-party library protocols, use `--customize` 
   - `R1` / `R2`: Usable read sequence interval.
 - **Rule**: Must be passed **twice sequentially** for scRNA: first for cDNA, second for oligo.
 
-##### Scenario Comparisons: How to Strip Fixed Linker Sequences
+**Scenario Comparisons: How to Strip Fixed Linker Sequences**
 
 ###### Example A: Non-Dark Reaction Mode (Full Sequencing, Stripping Fixed Linkers)
 In standard sequencing mode or sequencing without dark reactions, reads contain invariant linker sequences. If invariant bases are incorporated into barcodes, demultiplexing will fail. **Directly skipping linker intervals safely removes them**:
@@ -287,7 +290,8 @@ dnbc4tools rna mkref \
   --species human --genomeDir /reference/rna --threads 20
 ```
 
-### Full Command-Line Help
+<details markdown="block">
+<summary>Show full CLI help (<code>dnbc4tools rna mkref --help</code>)</summary>
 
 ```shell
 $ dnbc4tools rna mkref --help
@@ -325,6 +329,8 @@ Advanced Settings:
                       --genomeSAsparseD 2"`). Preflight rejects alignment-only, unknown and mkref-managed parameters.
   --noindex           Skip the STAR index-generation step.
 ```
+
+</details>
 
 ### Parameter Reference Tables
 
@@ -445,7 +451,8 @@ genomeDir/
 dnbc4tools rna multi --list samples.tsv --genomeDir /reference/rna --threads 20
 ```
 
-### Full Command-Line Help
+<details markdown="block">
+<summary>Show full CLI help (<code>dnbc4tools rna multi --help</code>)</summary>
 
 ```shell
 $ dnbc4tools rna multi --help
@@ -474,6 +481,8 @@ Analysis Settings:
   --end5             Enable 5'-end single-cell transcriptome analysis.
   --no_bam           Skip BAM file generation for every sample in the generated scripts.
 ```
+
+</details>
 
 ### Parameter Reference Tables
 
